@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-19",
+  "updated": "2026-12-10",
   "raised": {
     "closed": true,
     "twd": 17397,
@@ -38,18 +38,18 @@
         {
           "id": "received",
           "label": "Received at the shelter",
-          "done": false,
-          "date": null,
-          "note": "",
-          "photo": null,
-          "alt": ""
+          "done": true,
+          "date": "2026-12-09",
+          "note": "Arrived at the shelter, and the banner from the picnic came with it.",
+          "photo": "photos/2026-12-09-ra-annisa-received.jpg",
+          "alt": "Dozens of kindergarten children in green and white uniforms, with their teachers, under the covered playground at RA Annisa, holding the hand-drawn clean air for Borneo banner beside the boxed air purifier."
         },
         {
           "id": "installed",
           "label": "Switched on",
-          "done": false,
-          "date": null,
-          "note": "",
+          "done": true,
+          "date": "2026-12-09",
+          "note": "Switched on and cleaning the air for the little ones.",
           "photo": null,
           "alt": ""
         }
@@ -82,18 +82,18 @@
         {
           "id": "received",
           "label": "Received at the home",
-          "done": false,
-          "date": null,
-          "note": "",
-          "photo": null,
-          "alt": ""
+          "done": true,
+          "date": "2026-12-06",
+          "note": "Arrived at the home.",
+          "photo": "photos/2026-12-06-ayah-bunda-received.jpg",
+          "alt": "Children from Panti Asuhan Ayah Bunda standing together in their hall behind a blue Rumah Aman Asap banner, with the boxed air purifier on a stool beside them."
         },
         {
           "id": "installed",
           "label": "Switched on",
-          "done": false,
-          "date": null,
-          "note": "",
+          "done": true,
+          "date": "2026-12-06",
+          "note": "Switched on and running for the kids.",
           "photo": null,
           "alt": ""
         }
@@ -126,20 +126,20 @@
         {
           "id": "received",
           "label": "Received at the church",
-          "done": false,
-          "date": null,
-          "note": "",
+          "done": true,
+          "date": "2026-11-25",
+          "note": "Arrived in Kalahien.",
           "photo": null,
           "alt": ""
         },
         {
           "id": "installed",
           "label": "Switched on",
-          "done": false,
-          "date": null,
-          "note": "",
-          "photo": null,
-          "alt": ""
+          "done": true,
+          "date": "2026-11-25",
+          "note": "Switched on and running at the church, right in front of the stage.",
+          "photo": "photos/2026-11-25-gpdi-kalahien-installed.jpg",
+          "alt": "The white Xiaomi air purifier running on the church floor in front of the stage, its display lit, beside speakers, a drum kit, fans and another purifier."
         }
       ]
     }
@@ -191,5 +191,9 @@
       }
     ]
   },
-  "credits": []
+  "credits": [
+    "Rumah Aman Asap RA Annisa",
+    "Panti Asuhan Ayah Bunda",
+    "GPdI Imanuel Kalahien"
+  ]
 }
