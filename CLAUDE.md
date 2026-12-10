@@ -26,8 +26,11 @@ Michelle's birthday invitation is the design system. The page was realigned to i
 - **Type is all DM Sans** (headlines lowercase, weight 500) with DM Mono for data: dates,
   amounts, labels. No serif, no display face.
 - **Her devices:** headlines in quotes and lowercase; slash-delimited footer lines
-  (`/ supporting Rumah Aman Asap · Ranu Welum Foundation /`); the goal written as the card
-  writes it, "goal · two air purifiers for the shelter".
+  (`/ supporting Rumah Aman Asap · Ranu Welum Foundation /`).
+- **The goal line** started as the card wrote it, "goal · two air purifiers for the
+  shelter". After delivery Michelle rewrote it (10 Dec 2026) to "goal: two air purifiers ·
+  reached: three, plus a spare filter for each". That is her wording now; don't restore
+  the old one.
 - The copy in the lede is adapted from the invitation's own body text. If the invitation
   wording changes, change the page to match, not the other way round. **Rumah Aman Asap
   Annisa stays named in that sentence** — it was the original ask. Later recipients are
@@ -59,17 +62,26 @@ The design is driven by `status.json`, so getting the data right is the whole jo
   Her seed can never appear in the second one — it is a source, not a destination.
 - While donations are open the receipt says "Raised so far" and shows the running surplus,
   because the leftover is what decides whether masks and filters happen.
-- `credits` is the footer's photo credit, and it is **empty until a photograph actually
-  arrives**. Don't credit anyone for a photo they haven't sent — Ranu Welum's pictures are
-  expected when the purifiers reach the shelter, so add `"Ranu Welum Foundation"` (and
-  `"Rumah Aman Asap"` if theirs) to `credits` in the same edit that adds the first photo,
-  not before. The haze photographs carry their own credits in the captions.
+- `credits` is the footer's photo credit. It names **only whoever actually sent a
+  photograph**, by the name they publish under. The three shelter photos came from the
+  shelters themselves, so it lists `"Rumah Aman Asap RA Annisa"`, `"Panti Asuhan Ayah
+  Bunda"` and `"GPdI Imanuel Kalahien"`. If Ranu Welum or anyone else sends one later, add
+  them in the same edit as their photo, not before. The haze photographs carry their own
+  credits in the captions.
 - Optional: `raised.donors` (a number) makes the tally read "Raised from 23 of you"
   instead of just "Raised". Leave it out and the page simply omits it. Never a name,
   only a count.
-- While donations are open, `raised.goal_purifiers` shows as "Goal · 2 air purifiers".
+- `raised.goal_purifiers` (a number) and `raised.goal_reached` (text) together make the goal
+  line under the tally: "goal: two air purifiers · reached: three, plus a spare filter for
+  each". Leave out `goal_reached` and the line stops after the goal.
+- When the receipt is exactly level, its last row reads "All of it spent" with **NT$0 left**
+  beside it. The NT$0 is computed from the figures, not typed in.
+- `moments` (the "Along the way" section) keep their line breaks, so a message can run to
+  several paragraphs. Write `\n\n` between paragraphs in the JSON. A message received in
+  Indonesian goes up in English first, then the original word for word under "In their own
+  words:", as the Ayah Bunda thank-you does. Don't tidy the original's spelling or punctuation.
 
-## Where things stand (last updated 24 Nov 2026)
+## Where things stand (last updated 10 Dec 2026)
 
 **The money is closed and fully spent. Don't recalculate it — just don't break it.**
 
@@ -77,7 +89,7 @@ The design is driven by `status.json`, so getting the data right is the whole jo
 | --- | --- |
 | Raised | **NT$17,397** = friends NT$14,321 + Michelle's seed NT$3,000 + her top-up NT$76 |
 | Donations closed | 16 November 2026, 13 friends |
-| Spent | **NT$17,397** — exactly level, the receipt reads "All of it spent" |
+| Spent | **NT$17,397** — exactly level, the receipt reads "All of it spent · NT$0 left" |
 
 Eleven gifts came in NT$; two came in rupiah (Rp1,200,000 total) and are carried at the
 market rate (~554 IDR/TWD = NT$2,166). Michelle paid for everything on her Taiwanese card
@@ -94,18 +106,25 @@ and reimburses herself from the rupiah held in her parents' Indonesian account.
 
 Also bought: three spare filters (NT$2,259) and the banner's postage from Taipei (NT$450).
 
-**Progress: 6 of 12 steps.** All three are "Order placed" and "On the way" as of 19 Nov.
-What remains is `received` and `installed` for each — that's the whole job from here.
+**Progress: 12 of 12 steps. Every purifier is switched on**, and the header reads
+"Clear · every purifier is running". Don't change any step's `done`.
+
+| Shelter | Received and switched on | Photo |
+| --- | --- | --- |
+| RA Annisa | 9 Dec 2026 | on **Received** — the kids with the picnic banner and the boxed purifier (the banner arrived with it) |
+| Ayah Bunda | 6 Dec 2026 | on **Received** — the kids with the boxed purifier; the address strip on their banner is blurred |
+| GPdI Imanuel Kalahien | 25 Nov 2026 | on **Switched on** — the purifier running in front of the stage where the worship band plays |
+
+Michelle confirmed on 10 Dec 2026 that Ranu Welum approved the two photos of children.
+Ayah Bunda sent a thank-you message, which is up under "Along the way" (10 Dec). The other
+two shelters haven't sent one, so don't add one for them.
+
+What's left is only what comes in: new messages or photos as `moments`.
 
 ## Still open — ask, don't guess
 
-- **No arrival dates yet.** Nothing on the page promises one; don't invent an ETA.
-- **No photos yet**, so `credits` is empty. Ranu Welum's pictures are expected when the
-  purifiers land. Add the photographer to `credits` in the same edit as the first photo.
 - **The route line** in `index.html` still reads "Taipei → Palangka Raya · about 3,100 km",
   which no longer covers Kalahien. Michelle knows; she hasn't chosen a replacement.
-- **The goal line** still says "two air purifiers for the shelter", matching the
-  invitation, though three were bought. Left deliberately — her wording, her call.
 - **Unit price ran NT$4,812–5,063.** The drift is the rupiah rate and the seller, not an
   error. Don't "correct" it.
 
@@ -237,6 +256,10 @@ cd clean-air-for-borneo
 python3 -m pip install --user Pillow     # only needed for scripts/add_photo.py
 gh auth login                            # or: git config credential.helper
 ```
+
+On a fresh machine git may also have no author set. Use the same identity as earlier
+commits (`git log -1 --format='%an <%ae>'`), set for this repo only with `git config`
+(no `--global`).
 
 Check it works before trusting it:
 
