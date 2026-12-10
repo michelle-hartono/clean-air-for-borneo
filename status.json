@@ -8,7 +8,8 @@
     "donors": 13,
     "date": "2026-11-16",
     "note": "",
-    "goal_purifiers": 2
+    "goal_purifiers": 2,
+    "goal_reached": "three, plus a spare filter for each"
   },
   "shelters": [
     {
@@ -40,7 +41,7 @@
           "label": "Received at the shelter",
           "done": true,
           "date": "2026-12-09",
-          "note": "Arrived at the shelter, and the banner from the picnic came with it.",
+          "note": "Arrived at the shelter, and the banner from the picnic arrived too.",
           "photo": "photos/2026-12-09-ra-annisa-received.jpg",
           "alt": "Dozens of kindergarten children in green and white uniforms, with their teachers, under the covered playground at RA Annisa, holding the hand-drawn clean air for Borneo banner beside the boxed air purifier."
         },
@@ -58,7 +59,7 @@
     {
       "id": "ayah-bunda",
       "name": "Panti Asuhan Ayah Bunda",
-      "place": "A children's home in Palangka Raya that also serves as a haze shelter, Central Kalimantan",
+      "place": "A children's home in Palangka Raya, Central Kalimantan, that also serves as a haze shelter",
       "link": null,
       "steps": [
         {
